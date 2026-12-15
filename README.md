@@ -1,4 +1,11 @@
-# Rishab Lakhotra · Portfolio
+# Rishab Lakhotra · Portfolio + Grounded RAG Chatbot
+
+**Live:** https://rishab-lakhotra.vercel.app (click **Ask my AI** in the bottom-right corner)
+
+A retrieval-augmented chatbot that answers questions about me in the first person, using only my résumé
+and this site. Every fact carries a numbered citation that links to its source, and it says so when it
+doesn't know instead of guessing. It streams answers, falls back across three Gemini models, and is
+checked by a 14-case regression suite. See [The chatbot](#the-chatbot) for how it works.
 
 Personal portfolio for an AI / ML engineer. Built with Next.js, TypeScript, GSAP + ScrollTrigger and Lenis.
 The hero centrepiece is the name drawn as a field of dots that scatter away from the cursor (or a

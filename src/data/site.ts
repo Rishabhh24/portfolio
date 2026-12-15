@@ -215,6 +215,27 @@ export const work = {
       links: [], // TODO: add { label: "GitHub", href: "…" } or a ProQuest link
     },
     {
+      id: "ask-ai",
+      title: "Ask my AI: a Grounded RAG Chatbot",
+      kicker: "Live on this site · Open source",
+      period: "Dec 2026",
+      summary:
+        "A chatbot that answers recruiters' questions about me in my own voice, grounded in my résumé and this site, with numbered citations that link to the source. Try it with the “Ask my AI” button.",
+      stack: ["RAG", "Gemini", "Next.js", "TypeScript", "Vercel"],
+      stats: [
+        { k: "eval cases passing", v: "14/14" },
+        { k: "typical answer", v: "~1–2 s" },
+        { k: "model fallback chain", v: "3" },
+      ],
+      bullets: [
+        { k: "Retrieval & citations", v: "Split my résumé and site into ~20 numbered source chunks. The model cites [n] after every fact, and the server returns only the sources it actually cited, so each claim links back to where it came from. At ~3.5K tokens I send the full corpus instead of running a vector search: nothing can be missed and the prompt gets cached. A retrieval step can slot in front as the corpus grows." },
+        { k: "Grounding & guardrails", v: "Answers only from the sources and says so when something isn't covered instead of guessing; declines off-topic requests and prompt-injection attempts; tells visitors it's an AI." },
+        { k: "Reliability", v: "Streams answers token by token, falls back across three Gemini models when one is overloaded, and protects the API with a same-origin check, per-IP rate limits and input caps. The API key never leaves the server." },
+        { k: "Evals", v: "A 14-case regression suite (facts, no-invention, scope, injection) runs before every prompt or content change, and anonymous question logs show what visitors ask that the bot can't answer yet." },
+      ],
+      links: [{ label: "GitHub", href: "https://github.com/Rishabhh24/portfolio" }],
+    },
+    {
       id: "thesis",
       title: "AI-Powered Real-Time Construction Site Safety Monitoring",
       kicker: "M.S. Thesis · Cal State LA",
