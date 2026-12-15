@@ -228,7 +228,7 @@ export const work = {
         { k: "model fallback chain", v: "3" },
       ],
       bullets: [
-        { k: "Retrieval & citations", v: "Split my résumé and site into ~20 numbered source chunks. The model cites [n] after every fact, and the server returns only the sources it actually cited, so each claim links back to where it came from. At ~3.5K tokens I send the full corpus instead of running a vector search: nothing can be missed and the prompt gets cached. A retrieval step can slot in front as the corpus grows." },
+        { k: "Retrieval & citations", v: "Split my résumé and site into ~20 numbered source chunks. The model cites a source number after every fact, and the server returns only the sources it actually cited, so each claim links back to where it came from. At ~3.5K tokens I send the full corpus instead of running a vector search: nothing can be missed and the prompt gets cached. A retrieval step can slot in front as the corpus grows." },
         { k: "Grounding & guardrails", v: "Answers only from the sources and says so when something isn't covered instead of guessing; declines off-topic requests and prompt-injection attempts; tells visitors it's an AI." },
         { k: "Reliability", v: "Streams answers token by token, falls back across three Gemini models when one is overloaded, and protects the API with a same-origin check, per-IP rate limits and input caps. The API key never leaves the server." },
         { k: "Evals", v: "A 14-case regression suite (facts, no-invention, scope, injection) runs before every prompt or content change, and anonymous question logs show what visitors ask that the bot can't answer yet." },
