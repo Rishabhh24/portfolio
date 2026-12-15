@@ -1,0 +1,8 @@
+# never upload secrets; the key lives in Vercel's environment variables
+.env*
+# local-only: build output, deps and source art the site doesn't use
+.next
+node_modules
+assets-src
+*.tsbuildinfo
+.DS_Store

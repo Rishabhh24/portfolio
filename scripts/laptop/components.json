@@ -1,0 +1,80 @@
+{
+  "_comment": "Component regions in SOURCE pixel coordinates (assets-src/laptop/exploded-source.png, 1254x1254, light studio backdrop). 'z' = stacking order (higher is in front). 'th' = how much darker than the backdrop a pixel must be to count as part of the component. 'hard' = cut exactly along the polygon (used for parts set into another part). 'fill' paints the area a 'hard' part leaves behind on its host, so nothing looks hollow when it lifts. 'fillmax' = largest enclosed backdrop pocket (source px^2) that gets filled; omit to fill all holes. 'solid' = polygons forced opaque (plates whose highlights reach the edge). 'chroma' = also count strongly coloured pixels (copper) as part. 'floor' = first row of the floor shadow, treated as backdrop. 'asm' = vertical offset (source px) of the part in the assembled laptop; 'asmScale' = [sx, sy] about the part's bottom edge when assembled; 'tucked' = fully hidden behind the top case when assembled.",
+  "source": "exploded-source.png",
+  "stage": [128, 8, 1124, 1228],
+  "floor": 1174,
+  "components": [
+    {
+      "id": "keyboard",
+      "z": 14,
+      "hard": true,
+      "asm": 0,
+      "polys": [[[277.5, 506.5], [997.5, 505], [1012.5, 554.5], [240.5, 555]]]
+    },
+    {
+      "id": "trackpad",
+      "z": 13,
+      "hard": true,
+      "asm": 0,
+      "polys": [[[435, 558.5], [776, 558.5], [788, 604.5], [421, 604.5]]]
+    },
+    {
+      "id": "topcase",
+      "z": 12,
+      "th": 14,
+      "asm": 0,
+      "fill": { "keyboard": "keybed", "trackpad": "recess" },
+      "polys": [[[140, 499], [1112, 499], [1112, 640], [140, 640]]]
+    },
+    {
+      "id": "display",
+      "z": 11,
+      "th": 14,
+      "asm": 26,
+      "polys": [[[236, 10], [1016, 10], [1016, 501], [236, 501]]]
+    },
+    {
+      "id": "cooling",
+      "z": 10,
+      "th": 14,
+      "fillmax": 300,
+      "chroma": 22,
+      "solid": [[[573.5, 676.5], [681.5, 675.5], [682.5, 723.5], [572.5, 724.5]]],
+      "polys": [[[176, 632], [1076, 632], [1076, 756], [176, 756]]]
+    },
+    {
+      "id": "logicboard",
+      "z": 9,
+      "th": 14,
+      "polys": [[[172, 756], [1080, 756], [1080, 880], [172, 880]]]
+    },
+    {
+      "id": "ssd",
+      "z": 8,
+      "th": 14,
+      "polys": [[[180, 900], [472, 900], [472, 975], [180, 975]]]
+    },
+    {
+      "id": "battery",
+      "z": 7,
+      "th": 14,
+      "polys": [[[466, 878], [1078, 878], [1078, 1012], [466, 1012]]]
+    },
+    {
+      "id": "chassis",
+      "z": 6,
+      "th": 14,
+      "asm": -533.7,
+      "asmScale": [0.915, 0.82],
+      "tucked": true,
+      "polys": [[[130, 1012], [1122, 1012], [1122, 1172], [130, 1172]]]
+    },
+    {
+      "id": "screws",
+      "z": 5,
+      "th": 22,
+      "small": true,
+      "polys": [[[176, 1180], [1080, 1180], [1080, 1226], [176, 1226]]]
+    }
+  ]
+}
