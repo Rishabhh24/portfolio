@@ -188,8 +188,8 @@ export type Project = {
 export const work = {
   titleA: "Selected",
   titleB: "work.",
-  intro: "Research that made it into production code, and the systems built around it.",
-  floating: ["YOLOv8", "OpenCV", "PyTorch", "Flask", "LLM", "MediaPipe", "Keras", "FastAPI"],
+  intro: "Agents, retrieval and evaluation systems, plus the research that made it into production code.",
+  floating: ["Bedrock", "MCP", "RAG", "YOLOv8", "Claude", "PyTorch", "FastAPI", "Evals"],
   projects: [
     {
       id: "safety-llm",
@@ -213,6 +213,75 @@ export const work = {
         { k: "Dashboard", v: "Shipped a Flask web app with live analytics (violations by class, shift trends, evidence review) so non-technical safety managers can act on model output." },
       ],
       links: [], // TODO: add { label: "GitHub", href: "…" } or a ProQuest link
+    },
+    {
+      id: "syncmesh",
+      title: "SyncMesh: Agentic Self-Healing Operations on Amazon Bedrock",
+      kicker: "Agents · MCP · Open source",
+      period: "Dec 2026",
+      summary:
+        "An on-call engineer describes an e-commerce incident in plain English. The agent diagnoses it across 11 MCP tool services, clears the blockage, triggers a sync and confirms the product is live again.",
+      stack: ["Amazon Bedrock", "Strands Agents", "MCP", "AWS Lambda", "TypeScript", "Claude"],
+      stats: [
+        { k: "incident scenarios passed", v: "9/9" },
+        { k: "avg LLM-judge score", v: "90/100" },
+        { k: "MCP tool services", v: "11" },
+      ],
+      bullets: [
+        { k: "Architecture", v: "Evolved from a direct-inference prototype to a single-Lambda monolith to a distributed MCP mesh: 13 Lambdas (11 MCP tool services, the orchestrator and a status hub) on Function URLs, each with its own least-privilege IAM role." },
+        { k: "Cost-aware routing", v: "A Claude Haiku triage classifier with 12 few-shot examples writes a pre-diagnosis hint for the Claude Sonnet orchestrator, cutting exploratory tool calls and lowering tokens and latency by ~13% on ambiguous incidents. The classifier's output is checked against allow-lists so user text can't become instructions." },
+        { k: "Safety", v: "Bedrock Guardrails block off-topic and prompt-injection requests, anonymize PII and flag answers not grounded in tool output. Business rules (change-freeze window, gift-item price guard, tool-call budget) run in the agent's hook layer, so the model can't talk its way around them." },
+        { k: "Memory & hand-off", v: "Episodic memory lets the agent skip triage for repeat failures, but an episode is stored only after the answer passes the grounding check, and live data always outranks memory. Systemic failures go to a separate L2 Detective sub-agent with its own tools (CloudWatch, Jira)." },
+        { k: "Evals", v: "Two LLM judges (Claude Opus and Haiku) score 9 incident scenarios with deterministic tool-use penalties, and calling a forbidden tool fails a scenario outright. Offline unit and flow tests cover the rules, auth and MCP layer." },
+      ],
+      links: [{ label: "GitHub", href: "https://github.com/Rishabhh24/syncmesh" }],
+    },
+    {
+      id: "hybrid-rag",
+      title: "hybrid-rag: Hybrid Retrieval & Rerankers for RAG",
+      kicker: "RAG · Live demo · Open source",
+      period: "Dec 2026",
+      summary:
+        "A tested toolkit for the retrieval half of RAG: BM25 + dense search with five fusion methods, multi-stage reranking up to Claude, cited answers, and an evaluation harness that shows whether each stage actually helps.",
+      stack: ["Python", "BM25", "BGE embeddings", "Cross-encoders", "Claude", "FastAPI", "ONNX"],
+      stats: [
+        { k: "nDCG@10, up from 0.648 (BM25)", v: "0.727" },
+        { k: "recall@100 (BEIR SciFact)", v: "0.972" },
+        { k: "offline tests", v: "140" },
+      ],
+      bullets: [
+        { k: "Hybrid search", v: "BM25 and dense retrieval combined with RRF, weighted, DBSF, CombSUM, CombMNZ or a query-aware dynamic weight; every result shows its rank at every stage, so rankings are explainable." },
+        { k: "Reranking", v: "Configurable cascades: cross-encoder or ColBERT, then Claude listwise reranking, then MMR for diversity. Claude stages use structured outputs, and any API error falls back to the earlier ranking instead of failing." },
+        { k: "Measured, not assumed", v: "nDCG, MRR, recall and MAP on BEIR, per-stage ablations and a paired-bootstrap significance test. Findings: equal-weight RRF scored below dense alone on SciFact, and the BGE cross-encoder was the only reranker with a significant gain (+0.027 nDCG@10, p = 0.02)." },
+        { k: "Shipped", v: "CLI, FastAPI service, Docker image and a search page showing each stage's ranking. The live demo runs the neural pipeline on ONNX Runtime in about 200 MB, with no PyTorch." },
+      ],
+      links: [
+        { label: "Live demo", href: "https://hybrid-rag-iota.vercel.app" },
+        { label: "GitHub", href: "https://github.com/Rishabhh24/hybrid-rag" },
+      ],
+    },
+    {
+      id: "tracelab",
+      title: "TraceLab: Agent Evaluation & Observability",
+      kicker: "Evals · Live demo · Open source",
+      period: "Dec 2026",
+      summary:
+        "A dashboard that records every step of an AI agent run (prompts, tool calls, tokens, latency, cost) and scores it against the task, so failures are easy to find and regressions fail CI before release.",
+      stack: ["Python", "FastAPI", "SQLite", "React", "TypeScript", "Vite"],
+      stats: [
+        { k: "deterministic checks per run", v: "7" },
+        { k: "CI score gate", v: "75%" },
+      ],
+      bullets: [
+        { k: "Tracing SDK", v: "A Python SDK streams prompts, tool calls, observations, token usage, latency and estimated cost to a FastAPI + SQLite backend while the agent runs." },
+        { k: "Scoring", v: "The agent never grades itself: the server checks required and forbidden tools, tool order, expected facts, citation count, and latency and cost budgets. Any failing check fails the run." },
+        { k: "Dashboard", v: "Trace waterfall, JSON event inspector, budget meters, a diff against the previous run and side-by-side run comparison, with hand-rolled SVG charts and shareable URLs for every view." },
+        { k: "Regression gate", v: "A CLI gate passes the good agent and fails the broken one in CI. The live demo runs in the browser on TypeScript ports of the Python scorer, and CI requires both to produce identical results." },
+      ],
+      links: [
+        { label: "Live demo", href: "https://rishabhh24.github.io/tracelab/" },
+        { label: "GitHub", href: "https://github.com/Rishabhh24/tracelab" },
+      ],
     },
     {
       id: "ask-ai",
@@ -255,7 +324,7 @@ export const work = {
         { k: "Optimization", v: "Tuned for CPU-only edge deployment at ~75 ms per frame with no GPU, so it runs on commodity site hardware." },
         { k: "Outcome", v: "Defended before a faculty committee (advisor: Dr. Mohammad Pourhomayoun); accepted and indexed on ProQuest." },
       ],
-      links: [],
+      links: [{ label: "GitHub", href: "https://github.com/Rishabhh24/Thesis" }],
     },
     {
       id: "gesture",
@@ -271,7 +340,7 @@ export const work = {
         { k: "Robustness", v: "Improved robustness via data augmentation and per-class error analysis to find and fix failure modes." },
         { k: "Publication", v: "“Hand Sign Language Detection Using Machine Learning,” IJARSCT, Vol. 2, Issue 3, ISSN 2581-9429 (2022). Lead author." },
       ],
-      links: [],
+      links: [{ label: "GitHub", href: "https://github.com/Rishabhh24/Hand-Gesture-Reco" }],
     },
   ] satisfies Project[],
 };
