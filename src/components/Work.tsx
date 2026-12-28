@@ -1,8 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import { work, site, type Project } from "@/data/site";
 import { split } from "@/lib/split";
+import { useDemoPreview, muxPlayer, muxStill } from "./DemoPreview";
+
+type Preview = ReturnType<typeof useDemoPreview>["pv"];
 
 const FLOAT_POS = [
   { left: "3%", top: "6%", kr: -5 },
@@ -21,7 +24,14 @@ const Arrow = () => (
   </svg>
 );
 
-function Card({ p, big, onOpen }: { p: Project; big?: boolean; onOpen: (p: Project) => void }) {
+function Card({ p, big, onOpen, pv }: { p: Project; big?: boolean; onOpen: (p: Project) => void; pv: Preview }) {
+  const demo = p.video
+    ? {
+        onPointerEnter: (e: PointerEvent<HTMLElement>) => pv.enter(e.currentTarget, p.video!, e),
+        onPointerMove: (e: PointerEvent<HTMLElement>) => pv.move(e.currentTarget, e),
+        onPointerLeave: (e: PointerEvent<HTMLElement>) => pv.leave(e.currentTarget),
+      }
+    : {};
   const body = (
     <>
       <div className="top">
@@ -53,7 +63,7 @@ function Card({ p, big, onOpen }: { p: Project; big?: boolean; onOpen: (p: Proje
     </>
   );
   return (
-    <button type="button" className={`pc rise${big ? " big" : ""}`} onClick={() => onOpen(p)} aria-haspopup="dialog">
+    <button type="button" className={`pc rise${big ? " big" : ""}`} onClick={() => onOpen(p)} aria-haspopup="dialog" {...demo}>
       {big && p.pipeline ? (
         <>
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>{body}</div>
@@ -82,14 +92,17 @@ export default function Work() {
   const [visible, setVisible] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
+  const { pv, layer } = useDemoPreview();
+  const videoIds = work.projects.flatMap((p) => (p.video ? [p.video] : []));
 
   const show = useCallback((p: Project) => {
+    pv.hide();
     lastFocus.current = document.activeElement as HTMLElement;
     setOpen(p);
     requestAnimationFrame(() => setVisible(true));
     document.body.classList.add("lock");
     window.__lenis?.stop();
-  }, []);
+  }, [pv]);
   const hide = useCallback(() => {
     setVisible(false);
     document.body.classList.remove("lock");
@@ -120,7 +133,12 @@ export default function Work() {
         <p className="rise">{work.intro}</p>
       </div>
 
-      <div className="wl">
+      <div
+        className="wl"
+        ref={(el) => {
+          pv.host = el;
+        }}
+      >
         <div className="wl-stage">
           {work.floating.map((f, i) => {
             const { kr, ...pos } = FLOAT_POS[i % FLOAT_POS.length];
@@ -130,13 +148,14 @@ export default function Work() {
               </span>
             );
           })}
-          <div className="pj">
-            <Card p={first} big onOpen={show} />
+          <div className="pj" onPointerEnter={(e) => pv.warm(videoIds, e)}>
+            <Card p={first} big onOpen={show} pv={pv} />
             {rest.map((p) => (
-              <Card key={p.id} p={p} onOpen={show} />
+              <Card key={p.id} p={p} onOpen={show} pv={pv} />
             ))}
           </div>
         </div>
+        {layer}
       </div>
 
       <div className={`scrim${visible ? " on" : ""}`} onClick={hide} aria-hidden="true" />
@@ -163,6 +182,19 @@ export default function Work() {
             </small>
             <h2 className="disp">{open.title}</h2>
             <p className="lede">{open.summary}</p>
+            {open.video && (
+              <div className="cs-vid" style={{ backgroundImage: `url(${muxStill(open.video, 1280)})` }}>
+                {/* mounted only while the drawer is open, so closing it stops playback */}
+                {visible && (
+                  <iframe
+                    src={muxPlayer(open.video, open.title)}
+                    title={`${open.title}: demo video`}
+                    allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+                    allowFullScreen
+                  />
+                )}
+              </div>
+            )}
             {open.pipeline && (
               <div className="pipe">
                 {open.pipeline.map((s, i) => (

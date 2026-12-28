@@ -183,6 +183,8 @@ export type Project = {
   pipeline?: string[];
   bullets: { k: string; v: string }[];
   links?: { label: string; href: string }[];
+  /** Mux playback id of the demo video: plays beside the card on hover and in the case study */
+  video?: string;
 };
 
 export const work = {
@@ -216,6 +218,7 @@ export const work = {
     },
     {
       id: "syncmesh",
+      video: "8YlyxjE5013uD5nCrPh65mtr2pABRN01EYlYYmwFKOXLs",
       title: "SyncMesh: Agentic Self-Healing Operations on Amazon Bedrock",
       kicker: "Agents · MCP · Open source",
       period: "Dec 2026",
@@ -238,6 +241,7 @@ export const work = {
     },
     {
       id: "hybrid-rag",
+      video: "oTEVW2gyyHzHkuwjJaZLiYDj4cV4yGvUu00ln01UzvczU",
       title: "hybrid-rag: Hybrid Retrieval & Rerankers for RAG",
       kicker: "RAG · Live demo · Open source",
       period: "Dec 2026",
@@ -262,6 +266,7 @@ export const work = {
     },
     {
       id: "tracelab",
+      video: "i9a6QqMg1UpME4yqw02iJqMRTjekGC8NzU47C3IuBxWs",
       title: "TraceLab: Agent Evaluation & Observability",
       kicker: "Evals · Live demo · Open source",
       period: "Dec 2026",
@@ -306,6 +311,7 @@ export const work = {
     },
     {
       id: "thesis",
+      video: "81bhFFxuTngiX0291xJgTW00IRsd71XRjXuxtsn00iO01Zk",
       title: "AI-Powered Real-Time Construction Site Safety Monitoring",
       kicker: "M.S. Thesis · Cal State LA",
       period: "Aug 2025 – May 2026",
@@ -328,6 +334,7 @@ export const work = {
     },
     {
       id: "gesture",
+      video: "1PnAh9bGejGwi5b02xX6XaX3irVcZsz00201nJs02Vs8bvg",
       title: "Real-Time Hand Gesture Recognition",
       kicker: "Published · IJARSCT · Lead author",
       period: "Aug 2021 – May 2022",
